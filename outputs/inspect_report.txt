@@ -1,0 +1,270 @@
+=== 1. SAMPLE SUBMISSION ===
+shape=(10330, 2), cols=['id', 'value']
+ id value
+Q01     0
+Q02     0
+Q03     0
+              id value
+F_Z20_2025-01-12     0
+F_Z20_2025-01-13     0
+F_Z20_2025-01-14     0
+
+=== 2. AUDIT TRIPS ===
+shape=(10000, 1), cols=['trip_id']
+ trip_id
+T0520691
+T2731339
+T1876610
+
+=== 3. SURGE MODEL ===
+shape=(200000, 4), cols=['trip_id', 'zone_id', 'score', 'is_surge']
+trip_id         str
+zone_id         str
+score       float64
+is_surge      int64
+ trip_id zone_id   score  is_surge
+T2785949     Z09 0.02332         0
+T0603844     Z08 0.09774         0
+T1511575     Z20 0.17327         0
+nulls:
+trip_id     0
+zone_id     0
+score       0
+is_surge    0
+
+=== 4. ZONES JSON ===
+type=list, len=20
+[
+  {
+    "zone_id": "Z01",
+    "name": "Zone 01",
+    "district": "South",
+    "centroid": {
+      "lat": 18.05,
+      "lon": 72.84
+    },
+    "bbox": {
+      "lat_min": 18.0,
+      "lat_max": 18.1,
+      "lon_min": 72.8,
+      "lon_max": 72.88
+    },
+    "landmarks": [
+      {
+        "name": "Park Z010",
+        "type": "transport"
+      },
+      {
+        "name": "Stadium Z011",
+        "type": "leisure"
+      },
+      {
+        "name": "Hospital Z012",
+        "type": "health"
+      }
+    ]
+  },
+  {
+    "zone_id": "Z02",
+    "name": "Zone 02",
+    "district": "South",
+    "centroid": {
+      "lat": 18.05,
+      "lon": 72.92
+    },
+    "bbox": {
+      "lat_min": 18.0,
+      "lat_max": 18.1,
+      "lon_min": 72.88,
+      "lon_max": 72.96
+    },
+    "landmarks": [
+      {
+        "name": "Park Z020",
+        "type": "health"
+      },
+      {
+        "name": "Market Z021",
+        "type": "retail"
+      },
+      {
+        "name": "Station Z022",
+        "type": "health"
+      }
+    ]
+  }
+]
+
+=== 5. DRIVERS JSON ===
+type=list, len=8000
+[
+  {
+    "driver_id": "D00001",
+    "vehicle": {
+      "type": "Auto-rickshaw",
+      "year": 2017,
+      "make": "Kara"
+    },
+    "home_zone": "Z09",
+    "ratings": [
+      {
+        "month": "2024-02",
+        "rating": 4.23
+      },
+      {
+        "month": "2024-03",
+        "rating": 4.35
+      },
+      {
+        "month": "2024-04",
+        "rating": 4.08
+      },
+      {
+        "month": "2024-05",
+        "rating": 4.22
+      },
+      {
+        "month": "2024-06",
+        "rating": 4.42
+      },
+      {
+        "month": "2024-07",
+        "rating": 4.1
+      },
+      {
+        "month": "2024-08",
+        "rating": 4.11
+      },
+      {
+        "month": "2024-09",
+        "rating": 4.33
+      },
+      {
+        "month": "2024-10",
+        "rating": 4.23
+      },
+      {
+        "month": "2024-11",
+        "rating": 4.19
+      },
+      {
+        "month": "2024-12",
+        "rating": 4.33
+      }
+    ]
+  }
+]
+
+=== 6. WEATHER_EVENTS.XLSX ===
+sheets=['Weather', 'Events']
+--- Sheet: Weather | shape=(1096, 3) | cols=['date', 'temp_c', 'rain_mm'] ---
+      date  temp_c  rain_mm
+2022-01-01    23.8      0.0
+2022-01-02    21.1      0.0
+2022-01-03    24.1      0.0
+      date  temp_c  rain_mm
+2024-12-30    21.6      0.0
+2024-12-31    20.4      0.0
+--- Sheet: Events | shape=(297, 4) | cols=['date', 'zone_id', 'event_type', 'attendance'] ---
+      date zone_id event_type  attendance
+2022-01-01     Z08      Match       11432
+2022-01-04     Z19   Festival        8481
+2022-01-04     Z09      Match       12484
+      date zone_id event_type  attendance
+2024-12-31     Z05      Match       49938
+2024-12-31     Z14     Strike           0
+
+=== 7. TRIPS.CSV (RAW CHECK) ===
+cols=['trip_id', 'pickup_time', 'dropoff_time', 'pickup_lat', 'pickup_lon', 'dropoff_lat', 'dropoff_lon', 'zone_id', 'distance_km', 'duration_min', 'fare', 'payment_type', 'driver_id']
+ trip_id           pickup_time          dropoff_time pickup_lat pickup_lon dropoff_lat dropoff_lon zone_id distance_km duration_min fare payment_type driver_id
+T2048970   2024-08-03 01:26:23   2024-08-03 01:35:12  18.303534   73.01489   18.279012   73.013491     Z18        3.41          7.2  103         Cash    D01881
+T2516163      18/01/2024 09:24      18/01/2024 09:55  18.365391  72.805669    18.28062     72.8001     Z16       11.81         35.0  247         Cash    D06439
+T1813713 Jan 23, 2024 04:21 PM Jan 23, 2024 04:33 PM  18.365428  72.806431   18.340579     72.8001     Z16        3.55         17.5  201         Card    D05854
+T1983717   2022-06-04 10:22:03   2022-06-04 10:27:20        0.0        0.0   18.010178     73.1999     Z05        0.84          3.5   66          N/A    D02297
+T1033666   2023-03-02 04:02:49   2023-03-02 04:13:04  18.016076  73.144131    18.01738   73.186244     Z05        5.57         12.3  131         Card    D03355
+total_rows=2997055
+payment_type raw value_counts:
+payment_type
+Cash           934081
+Card           727214
+Wallet         416426
+cash           132606
+CASH           107528
+card           104046
+ Cash           93193
+CARD            82657
+Credit Card     72680
+csh             67013
+wallet          59284
+crd             52225
+WALLET          47290
+E-Wallet        41252
+wlt             29879
+--               7473
+                 7428
+?                7423
+N/A              7357
+
+Sample non-numeric / missing-like tokens (first 50k rows):
+  fare: non-numeric -> {'?': 165, '--': 148, '': 146, 'N/A': 146}
+  zone_id: empty/weird -> {'?': 205, '': 199, 'N/A': 190}, nunique=24
+  distance_km: non-numeric -> {'N/A': 137, '': 128, '--': 124, '?': 118}
+  driver_id: empty/weird -> {'?': 133, '': 125, 'N/A': 120}, nunique=7650
+  pickup_lat: non-numeric -> {}
+Sample pickup_time formats:
+  2024-08-03 01:26:23
+     18/01/2024 09:24
+Jan 23, 2024 04:21 PM
+  2022-06-04 10:22:03
+  2023-03-02 04:02:49
+  2023-03-06 18:43:56
+  2024-05-18 11:44:45
+     12/12/2023 16:42
+  2022-07-04 22:31:34
+Apr 16, 2022 06:37 PM
+  2023-06-15 18:00:30
+  2024-07-27 14:05:17
+
+=== 8. QUESTIONS.CSV (ALL) ===
+shape=(40, 3), cols=['id', 'question', 'answer_format']
+ id                                                                                                                                                                                          question answer_format
+Q01                                                                                                                                     How many trips are there after removing exact duplicate rows?        number
+Q02                                                                                                                                                    How many trips have a pickup in the year 2023?        number
+Q03                                                                                                                                         Which district has the highest mean fare? (district name)      category
+Q04                                                                                                                                                Which district has the most trips? (district name)      category
+Q05                                                                                                                                                              What is the mean fare of Card trips?        number
+Q06                                                                                                                                                                   What is the median distance_km?        number
+Q07                                                                                                                                          What is the standard deviation of fare (sample, ddof=1)?        number
+Q08                                                                                                                                                    What is the skewness of fare (pandas .skew())?        number
+Q09                                                                                                                                        How many fare outliers are there under the 1.5 x IQR rule?        number
+Q10                                                                                                                                     What is the Pearson correlation between fare and distance_km?        number
+Q11                                                                                      What is the Spearman correlation between fare and trip duration (minutes, computed from the two timestamps)?        number
+Q12                                                                                                                       What is the covariance of distance_km and computed trip duration (minutes)?        number
+Q13                                                                                                                           What is the slope of the OLS regression of fare (y) on distance_km (x)?        number
+Q14                                                                                                                       What is the intercept of the OLS regression of fare (y) on distance_km (x)?        number
+Q15                                                                                                                     On weekdays (Mon-Fri), which pickup hour (0-23) has the most trips? (integer)      category
+Q16                                                                                                                                Which weekday has the most trips? (full English name, e.g. Monday)      category
+Q17                                                                                                                                         In 2024, which month (1-12) has the most trips? (integer)      category
+Q18                                                                                     What is the mean number of trips per day on days with rain_mm greater than 10 (2022-2024 weather sheet days)?        number
+Q19                                                                                                                         What is the mean number of trips per day on days with rain_mm equal to 0?        number
+Q20                                                                                             How many trips start in a zone on a date for which the Events sheet lists an event in that same zone?        number
+Q21                                                                                                                                          What is the mean of all monthly ratings in drivers.json?        number
+Q22                                                                                                              Which vehicle type has the highest mean monthly rating? (as written in drivers.json)      category
+Q23                                                                                                                                          How many drivers have more than 1000 trips in trips.csv?        number
+Q24                                                                                                                   What is the median trip duration in minutes (computed from the two timestamps)?        number
+Q25                                            What is the mean speed in km/h, i.e. the mean over trips of distance_km / (computed duration in hours)? (use trips with both present and duration > 0)        number
+Q26                                                                                                                             What fraction (0 to 1) of trips with a known payment_type are Wallet?        number
+Q27                                                                                                                                     Which pickup hour (0-23) has the highest mean fare? (integer)      category
+Q28                                                                                                               By what percent did the number of trips grow from 2023 to 2024? (e.g. 9.5 for 9.5%)        number
+Q29                                                                                                                      How many trips have bad GPS under the official definition (see description)?        number
+Q30                                                                                                                                               Which zone_id has the highest mean fare? (e.g. Z07)      category
+Q31                                                                                                           Surge model at threshold 0.5 (predict surge if score >= 0.5): number of true negatives.        number
+Q32                                                                                                                                          Surge model at threshold 0.5: number of false positives.        number
+Q33                                                                                                                                          Surge model at threshold 0.5: number of false negatives.        number
+Q34                                                                                                                                           Surge model at threshold 0.5: number of true positives.        number
+Q35                                                                                                                                                    Surge model at threshold 0.5: recall (0 to 1).        number
+Q36                                                                                                                                                 Surge model at threshold 0.5: precision (0 to 1).        number
+Q37                                                                                                                                                  Surge model at threshold 0.5: F1 score (0 to 1).        number
+Q38 Surge model: which threshold in {0.01, 0.02, ..., 0.99} minimizes cost if a missed surge (false negative) costs 8 and a false alarm (false positive) costs 1? (ties: pick the smallest threshold)        number
+Q39                                                                                                 Surge model at threshold 0.5: which district has the highest false-negative rate? (district name)      category
+Q40                                                                                                                                                   Surge model: ROC AUC of score against is_surge.        number
